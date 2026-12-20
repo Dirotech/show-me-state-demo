@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show-Me State · Judge guide</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;color:#302330;background:#fbf9f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main {width:min(910px,91%);margin:auto;padding:38px 0 58px}
+header, .links, .title {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header {justify-content:space-between;font-weight:750}
+header span, .number {font-size:12px;font-weight:750;color:#9f1858;letter-spacing:.12em;text-transform:uppercase}
+.logo {display:flex;align-items:center;gap:11px;font-size:19px;letter-spacing:-.035em}
+.logo img {width:36px;height:36px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(34px,4.1vw,56px);line-height:1.04;letter-spacing:-.05em;margin:38px 0 18px;max-width:760px}
+h2 {font-size:25px;line-height:1.18;letter-spacing:-.035em}
+h3 {margin:20px 0 7px;font-size:17px}
+p+p {margin-top:11px}
+.lead {max-width:720px;font-size:18px;color:#554c55}
+.links {margin-top:22px}
+a {color:#961451;text-underline-offset:3px}
+a:focus-visible {outline:3px solid #2b52da;outline-offset:4px}
+.links a {font-size:15px;font-weight:650;display:inline-block}
+.links a:first-child {color:white;background:#991453;border-radius:8px;text-decoration:none;padding:11px 17px}
+section {border-top:1px solid #dfd9dc;padding-top:26px;margin-top:31px}
+.title {margin-bottom:16px}
+ol,ul {margin:12px 0;padding-left:24px}
+li+li {margin-top:9px}
+aside {border-left:4px solid #efa710;padding:11px 15px;background:#fff3d7;margin:14px 0}
+table {border-collapse:collapse;width:100%;text-align:left;margin:18px 0;font-size:15px}
+th,td {padding:10px 9px;border-bottom:1px solid #e3dbe0;vertical-align:top}
+th {background:#f2e9ee}
+td:first-child {font-weight:550}
+td:last-child {word-break:break-word}
+code {font-size:.91em;overflow-wrap:anywhere}
+footer {color:#665566;margin-top:30px;font-size:14px}
+@media(max-width:570px) {table,tbody,tr,td {display:block}thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tr {padding:10px 0;border-bottom:1px solid #dfd9dc}td {padding:1px 0;border:none}.title {gap:8px}h2 {font-size:22px}}
+@media print {body {font-size:11pt;background:white}main {width:auto;padding:0}h1 {font-size:29pt}h2,h3,.title {break-after:avoid}tr,li,aside {break-inside:avoid}a {color:inherit}.links a:first-child {color:#991453;padding:0}section {margin-top:15px;padding-top:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><img src="show-me-state.svg" alt=""> Show-Me State</div><span>Jira Cloud &nbsp; / &nbsp; Judge guide</span></header>
+<h1>What happens when checkout fails?</h1>
+<p class="lead">Try an order in each version of the sample store. The first attempt times out. One version erases the delivery details. The other lets the customer retry. Then see how Jira asks the team to show that difference.</p>
+<div class="links"><a href="index.html#before">Open sample checkout ↗</a><a href="checkout.mp4">Watch the comparison</a><a href="#jira">Go to Jira setup ↓</a></div>
+<section id="jira">
+<div class="title"><span class="number">01</span><h2>Install in a test space</h2></div>
+<p>The checkout is an offline example. The Show-Me State app runs inside Jira. The panel and workflow work without the sample store, Rovo, MCP or a local development setup.</p>
+<ol>
+<li>Use the installation link supplied in Devpost as a site administrator. Choose your test site and Jira, review the requested access and install. Use an isolated software space with an editable workflow. A shared workflow affects other spaces too.</li>
+<li>As a workflow administrator, open <strong>Space settings</strong>. In a team-managed space choose <strong>Work types</strong>, pick the type you will test, then <strong>Edit workflow</strong>. In a company-managed space choose <strong>Workflows</strong> and edit the workflow for that type.</li>
+<li>Select the transition arrow leading to <strong>Done</strong>. Under <strong>Validate details</strong>, use <strong>+</strong> to add <strong>Show-Me State: every situation has proof</strong>. Choose <strong>Add</strong> even if Jira says no configuration is required. Choose <strong>Update workflow</strong> and confirm <strong>Save</strong> if prompted.</li>
+</ol>
+<aside>Only the selected transition is protected. Use that exact path for the test. If there are several ways into Done, add the rule to each one you want to protect. Leave the creation transition untouched.</aside>
+</section>
+<section>
+<div class="title"><span class="number">02</span><h2>Reproduce the block</h2></div>
+<ol>
+<li>Create a work item titled <strong>Checkout form</strong>. Move it to the starting status of the protected transition. Try to move it to Done. Jira should stop the transition and ask what the ticket changes.</li>
+<li>Open the work item. From the apps icon near its title select <strong>Show-Me State</strong>. Allow access if asked. Confirm <strong>Form</strong> alone, then <strong>Continue with 6 situations</strong>.</li>
+<li>Attach the six sample PNGs below to the Jira work item. In the panel, use <strong>Add proof</strong> → <strong>Screenshot attached to this ticket</strong>, select the matching file and save. Associate five files. Leave <strong>When the action fails</strong> empty.</li>
+<li>Try Done again. The expected block names <strong>When the action fails</strong>. Merely attaching a file to Jira does not associate it with the situation. Try the agent tests below while this gap is open.</li>
+</ol>
+<aside><strong>Check the ticket key and the line “This ticket changes a form.”</strong> After five saves, only one row should say <strong>Add proof</strong>. Scroll down to the <strong>5 of 6</strong> section to see the other five. Each ticket has its own review. A different interface type can show a different set of situations even when the total stays the same.</aside>
+<table>
+<thead><tr><th>Situation</th><th>What to check</th><th>Sample in the evidence folder</th></tr></thead>
+<tbody>
+<tr><td>When a field is wrong</td><td>The email error is next to the field.</td><td><a href="evidence/validation-error.png">validation-error.png</a></td></tr>
+<tr><td>While the action runs</td><td>The order button is disabled while waiting.</td><td><a href="evidence/in-progress.png">in-progress.png</a></td></tr>
+<tr><td>When the action works</td><td>A confirmation replaces the form.</td><td><a href="evidence/success.png">success.png</a></td></tr>
+<tr><td>When a control is disabled</td><td>The form explains what’s missing.</td><td><a href="evidence/disabled.png">disabled.png</a></td></tr>
+<tr><td>With only the keyboard</td><td>Tab to each field and check the outline.</td><td><a href="evidence/focus-visible.png">focus-visible.png</a></td></tr>
+<tr><td>When the action fails</td><td>Compare with the in-progress image. The timeout is visible and all five entries remain.</td><td><a href="evidence/action-failed.png">action-failed.png</a> · save last</td></tr>
+</tbody>
+</table>
+<p>The <a href="evidence/before-lost-fields.png">before-fix screenshot</a> shows the defect. Keep it separate from the six review files. A reviewer judges what a screenshot demonstrates. The app checks the record and whether an attached file still exists.</p>
+</section>
+<section>
+<div class="title"><span class="number">03</span><h2>Ask about the missing evidence</h2></div>
+<p>These optional tests use the same read-only action. Replace <code>WEB-86</code> with your actual key. You need access to that work item.</p>
+<h3>Bundled Rovo agent</h3>
+<p>On a Rovo-enabled site, open <strong>Chat → Agents</strong> in Jira. Search for <strong>Show-Me State</strong> and select its name to start a new chat. Check the agent name above the conversation. Ask “What's missing on WEB-86?” Expect the failed submission, the reason for failure and preservation of the typed data. The agent cannot attach evidence or move the ticket.</p>
+<p>If the answer only describes attachments or asks you to paste the review, check the <a href="https://support.atlassian.com/rovo/docs/chat-to-a-rovo-agent/">agent selection</a> and the ticket key. Use the panel to verify the actual review. An attachment alone cannot tell the chat which situation it covers.</p>
+<h3>MCP in Rovo Studio</h3>
+<p>In the agent selector choose Create agent and manual setup. Open Tools → Add tools → Connected apps → Show-Me State → Get missing proof. Add the tool to a test agent, then publish it in your test space if permitted. Ask that agent to call the tool with your key. Check the tool result for <code>ready: false</code> and one missing situation.</p>
+<h3>External MCP client</h3>
+<p>As a site or organization admin, open Atlassian Administration → Apps → Sites → your site → Connected apps → Show-Me State → Details → Tools. Enable the tool for external use on this test installation. Add this remote HTTP server to a compatible client and complete OAuth for the same site.</p>
+<p><code>https://mcp.atlassian.com/forge/5695cb1e-f6dc-484b-b834-4d195bb94df8</code></p>
+<p>Ask “Call Show-Me State’s Get missing proof for WEB-86. Which behavior should I test next?” Inspect the tool call. The optional <a href="skills/check-ui-proof/SKILL.md">agent instructions</a> and <a href="README.md">browser test steps</a> show how to run the local check. The client runs the test separately from Forge.</p>
+</section>
+<section>
+<div class="title"><span class="number">04</span><h2>Complete the review and try a second case</h2></div>
+<ol>
+<li>Open the last screenshot, check it against the request, then save it in the remaining row. Recheck with the agent if available. Expect <code>ready: true</code> and no missing situations. Move the ticket to Done through the same transition. Other Jira rules still apply.</li>
+<li>For a different case, create <strong>Orders list</strong> with the same Jira work type. Confirm <strong>List or table</strong>. Compare an empty list with a filtered search that returns no matches. A list without search can use <strong>It doesn't apply here</strong> with a specific explanation.</li>
+<li>To test missing files, remove a disposable evidence attachment <em>before</em> attempting Done and reload. The panel requests that situation again. Reattach and associate the replacement to restore the review.</li>
+</ol>
+<h3>Cleanup and troubleshooting</h3>
+<p>If Done succeeds immediately, confirm the correct work type, arrow and published workflow. If the check cannot read Jira or storage, it blocks that transition. To remove it, edit the same arrow, remove the Show-Me State rule under Validate details, update the workflow and confirm. Disable any temporary external tool access and remove test agents when finished.</p>
+</section>
+<footer>Reference guides from Atlassian · <a href="https://support.atlassian.com/jira-software-cloud/docs/transition-work-items-through-a-workflow/">Workflows</a> · <a href="https://developer.atlassian.com/platform/forge/build-a-hello-world-rovo-mcp/">Rovo Studio and external MCP</a></footer>
+</main></body></html>

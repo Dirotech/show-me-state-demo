@@ -1,0 +1,14 @@
+{
+  "name": "show-me-state-checkout-demo",
+  "private": true,
+  "scripts": {
+    "test": "node --test checkout.test.mjs",
+    "record": "node record.mjs",
+    "capture": "node checkout.test.mjs --capture",
+    "check:before": "node checkout.test.mjs --check=before",
+    "check:after": "node checkout.test.mjs --check=after"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

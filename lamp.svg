@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="496" viewBox="0 0 800 496">
+  <title>Duna, persimmon lacquer</title>
+  <defs>
+    <linearGradient id="wall" x2="1" y2=".25">
+      <stop stop-color="#cfb89f"/><stop offset=".34" stop-color="#f1dec6"/><stop offset="1" stop-color="#e9d4b7"/>
+    </linearGradient>
+    <linearGradient id="shelf" x2=".12" y2="1">
+      <stop stop-color="#d8b99c"/><stop offset=".45" stop-color="#f1dabc"/><stop offset="1" stop-color="#dfc6a6"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".35" cy=".1" r=".73">
+      <stop stop-color="#ffab61"/><stop offset=".22" stop-color="#ff7a33"/><stop offset=".52" stop-color="#f65511"/>
+      <stop offset=".78" stop-color="#de3805"/><stop offset=".94" stop-color="#ae2405"/><stop offset="1" stop-color="#c33108"/>
+    </radialGradient>
+    <linearGradient id="stand">
+      <stop stop-color="#b83e1d"/><stop offset=".06" stop-color="#eb5424"/><stop offset=".18" stop-color="#ff7736"/>
+      <stop offset=".29" stop-color="#fb5e16"/><stop offset=".48" stop-color="#ed4908"/><stop offset=".8" stop-color="#a82506"/>
+      <stop offset=".91" stop-color="#7e1c06"/><stop offset="1" stop-color="#c44518"/>
+    </linearGradient>
+    <linearGradient id="bounce" x2="0" y2="1">
+      <stop stop-color="#ffb94f"/><stop offset=".24" stop-color="#ff7c11" stop-opacity=".45"/><stop offset=".83" stop-color="#803814" stop-opacity="0"/><stop offset="1" stop-color="#751404" stop-opacity=".29"/>
+    </linearGradient>
+    <radialGradient id="pool">
+      <stop stop-color="#ffdd79"/><stop offset=".52" stop-color="#ffe7a3" stop-opacity=".7"/><stop offset="1" stop-color="#fff3c0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="17"/></filter>
+    <filter id="near"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+    <path id="pedestal" d="M346 220H454L481 405Q484 428 400 428T319 405Z"/>
+  </defs>
+  <path fill="url(#wall)" d="M0 0H800V496H0Z"/>
+  <g filter="url(#soft)" opacity=".24" fill="#6a4f39">
+    <path d="M-48-45H254L-10 365ZM379-60h60L95 412H37ZM764-40h168v500H430Z"/>
+    <path d="M-40 150L890 78v43L-40 190Z"/>
+  </g>
+  <path d="M0 347H800V496H0Z" fill="url(#shelf)"/>
+  <ellipse cx="400" cy="345" rx="310" ry="223" fill="url(#pool)"/>
+  <ellipse cx="599" cy="393" rx="230" ry="33" fill="#77482e" opacity=".31" filter="url(#soft)"/>
+  <path d="M445 401C555 419 540 361 683 391S765 401 817 398" fill="none" stroke="#9b7255" stroke-width="9" filter="url(#near)"/>
+  <path d="M445 398C555 416 540 358 683 388S765 398 817 395" fill="none" stroke="#ede1ca" stroke-width="7"/>
+  <ellipse cx="410" cy="417" rx="102" ry="18" fill="#6e321b" opacity=".53" filter="url(#near)"/>
+  <ellipse cx="400" cy="411" rx="79" ry="20" fill="#5e1a0e"/>
+  <use href="#pedestal" fill="url(#stand)"/><use href="#pedestal" fill="url(#bounce)"/>
+  <path d="M356 264L339 402" stroke="#ffdb9b" stroke-width="9" opacity=".32" filter="url(#near)"/>
+  <path d="M196 239C196 138 281 50 400 50S604 138 604 239Q604 258 400 258T196 239Z" fill="url(#enamel)"/>
+  <path d="M198 241Q213 254 400 254T602 241Q600 266 400 266T198 241Z" fill="#8e240b"/>
+  <path d="M205 246Q400 270 595 246Q557 263 400 264T205 246Z" fill="#ffcca1"/>
+  <path d="M200 237Q400 263 600 237" fill="none" stroke="#f86727" stroke-width="3"/>
+  <path d="M233 176Q285 65 394 66Q304 82 267 170Z" fill="#fff1c4" opacity=".56" filter="url(#near)"/>
+  <path d="M469 74Q552 111 574 189Q553 94 469 74" fill="#ffa875" opacity=".44" filter="url(#near)"/>
+  <path d="M519 259v66" stroke="#4b2819" stroke-width="2.5"/>
+  <circle cx="519" cy="327" r="6" fill="#5c3118"/>
+  <circle cx="517" cy="325" r="2" fill="#ffe2aa"/>
+  <path d="M0 0H800V496H0Z" filter="url(#grain)" opacity=".064" style="mix-blend-mode:multiply"/>
+</svg>

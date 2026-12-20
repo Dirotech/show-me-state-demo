@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Nublo · Checkout demo</title>
+  <link rel="stylesheet" href="checkout.css">
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap tools">
+      <div class="brand">
+        <svg width="38" height="38" viewBox="-19 -19 38 38" fill="currentColor" aria-hidden="true">
+          <g id="petals"><rect x="-4" y="-19" width="8" height="38" rx="4"/><rect x="-4" y="-19" width="8" height="38" rx="4" transform="rotate(36)"/></g>
+          <use href="#petals" transform="rotate(72)"/><rect x="-4" y="-19" width="8" height="38" rx="4" transform="rotate(144)"/>
+          <circle r="4.3" fill="#faf9f6"/>
+        </svg>
+        nublo
+      </div>
+      <div class="controls">
+        <span class="label">Demo store</span>
+        <div class="versions" role="group" aria-label="Checkout version">
+          <button id="before" aria-pressed="true">Before fix</button>
+          <button id="after" aria-pressed="false">After fix</button>
+        </div>
+        <button id="reset" aria-label="Reset checkout" title="Reset checkout">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10a9 9 0 1 1 1.8 7M3 3v7h7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="title">
+      <p class="label eyebrow">01 &nbsp; / &nbsp; Delivery</p>
+      <h1 id="title">Checkout</h1>
+      <p class="intro">Use sample details only. No payment will be taken.</p>
+      <noscript>Enable JavaScript to simulate an order.</noscript>
+      <form id="checkout" autocomplete="off" novalidate>
+        <div class="fields">
+          <label>Full name<input id="customer" value="Alex Rivera" required maxlength="80" spellcheck="false"></label>
+          <label>Email address<input id="email" type="email" value="alex@example.com" required aria-describedby="email-error" maxlength="120" spellcheck="false">
+            <span class="invalid" id="email-error" hidden>Enter an email address such as alex@example.com.</span>
+          </label>
+          <label>Street address<input id="street" value="24 Willow Lane, Apt 4" maxlength="120" required spellcheck="false"></label>
+          <div class="pair">
+            <label>City<input id="city" value="Brookfield" maxlength="64" required spellcheck="false"></label>
+            <label>ZIP code<input id="zip" value="10001" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" aria-describedby="zip-error" required>
+              <span class="invalid" id="zip-error" hidden>Enter a five-digit ZIP code.</span>
+            </label>
+          </div>
+        </div>
+        <div id="error" class="alert" role="alert" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 4v-.2"/>
+          </svg>
+          <div><strong>The store timed out.</strong> Your order didn’t go through. Try again.</div>
+        </div>
+        <button id="place" type="submit" aria-describedby="hint">
+          <span id="caption">Place order</span>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h17m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+        <div id="hint" role="status"></div>
+      </form>
+      <div id="success" tabindex="-1" hidden>
+        <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#214e37"/><path d="M14 24l7 7 14-15" stroke="white" fill="none" stroke-width="3"/></svg>
+        <h2>Order confirmed</h2>
+        <p>Your demo order <strong>#NB-2406</strong> is complete. No payment was taken.</p>
+        <button id="again">Start over</button>
+      </div>
+    </section>
+    <aside aria-label="Order summary">
+      <img src="lamp.svg" alt="An orange dome lamp with a polished pedestal" width="800" height="496">
+      <div class="receipt">
+        <div class="row product"><h2>Duna Table Lamp</h2><strong>$148.00</strong></div>
+        <div class="variant"><span aria-hidden="true"></span>Persimmon &nbsp; / &nbsp; Qty 1</div>
+        <div class="row delivery"><span>Standard shipping</span><span>Free</span></div>
+        <div class="row total"><strong>Total</strong><div><small>USD</small> $148.00</div></div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
