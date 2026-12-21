@@ -87,7 +87,7 @@ footer {color:#665566;margin-top:30px;font-size:14px}
 <h3>MCP in Rovo Studio</h3>
 <p>In the agent selector choose Create agent and manual setup. Open Tools → Add tools → Connected apps → Show-Me State → Get missing proof. Add the tool to a test agent, then publish it in your test space if permitted. Ask that agent to call the tool with your key. Check the tool result for <code>ready: false</code> and one missing situation.</p>
 <h3>External MCP client</h3>
-<p>As a site or organization admin, open Atlassian Administration → Apps → Sites → your site → Connected apps → Show-Me State → Details → Tools. Enable the tool for external use on this test installation. Add this remote HTTP server to a compatible client and complete OAuth for the same site.</p>
+<p>As a site or organization admin, open Atlassian Administration → Apps → Sites → your site → Connected apps → Show-Me State → <strong>View app details</strong>. At the end of the <strong>Details</strong> tab, under <strong>Tools</strong>, select <strong>Enable tools</strong> for <strong>Expose tools to MCP-compatible apps</strong> on this test installation. Add this remote HTTP server to a compatible client and complete OAuth for the same site.</p>
 <p><code>https://mcp.atlassian.com/forge/5695cb1e-f6dc-484b-b834-4d195bb94df8</code></p>
 <p>Ask “Call Show-Me State’s Get missing proof for WEB-86. Which behavior should I test next?” Inspect the tool call. The optional <a href="skills/check-ui-proof/SKILL.md">agent instructions</a> and <a href="README.md">browser test steps</a> show how to run the local check. The client runs the test separately from Forge.</p>
 </section>
@@ -100,6 +100,29 @@ footer {color:#665566;margin-top:30px;font-size:14px}
 </ol>
 <h3>Cleanup and troubleshooting</h3>
 <p>If Done succeeds immediately, confirm the correct work type, arrow and published workflow. If the check cannot read Jira or storage, it blocks that transition. To remove it, edit the same arrow, remove the Show-Me State rule under Validate details, update the workflow and confirm. Disable any temporary external tool access and remove test agents when finished.</p>
+</section>
+<section id="questions">
+<div class="title"><span class="number">05</span><h2>Questions that come up</h2></div>
+<h3>I opened the agent and the chat is empty. Is that right?</h3>
+<p>Yes. <strong>Open Rovo agent</strong> opens the chat and waits for you. Choose <strong>What's missing on this ticket?</strong> or type your own question.</p>
+<h3>Does the rule affect tickets that are already open, or that don't change any UI?</h3>
+<p>Yes, if they use the protected transition. For a ticket with no visible change, open the panel, choose <strong>It doesn't change anything people see</strong> and give a reason. Tickets already in Done stay there.</p>
+<h3>Can we change the list of situations?</h3>
+<p>No. The catalog has twelve situations across four interface types. You choose the types, and you can explain why a situation doesn't apply.</p>
+<h3>Can one file cover several situations?</h3>
+<p>Yes. Associate the same file with each situation it shows. The counts refer to situations, so one file can count more than once.</p>
+<h3>Which languages does it support?</h3>
+<p>The panel is in English. It suggests interface types from English words in the title. If your titles are in another language, choose the types yourself.</p>
+<h3>Can I delete something I saved by mistake?</h3>
+<p>You can replace an entry with another file, link or reason. The panel can't delete it.</p>
+<h3>What if someone deletes a screenshot after the ticket is Done?</h3>
+<p>The ticket stays in Done and nobody is notified. The panel shows that situation as pending the next time it loads.</p>
+<h3>Can someone say “It doesn't apply” just to get through?</h3>
+<p>Yes. The app requires a reason and shows who saved it and when. A reviewer decides whether the reason holds up.</p>
+<h3>Does it work with automation rules and bulk changes?</h3>
+<p>Yes, both are blocked too. We ran an automation rule on an unfinished ticket. It failed, and the automation audit log showed our message. We then tried to move two unfinished tickets in bulk and Jira updated neither. After a bulk change, reload the list: Jira may show the new status until you do, and its notice doesn't give the reason.</p>
+<h3>Does it cost anything?</h3>
+<p>This version has no charge. Questions to Rovo use your own organization's Rovo allowance.</p>
 </section>
 <footer>Reference guides from Atlassian · <a href="https://support.atlassian.com/jira-software-cloud/docs/transition-work-items-through-a-workflow/">Workflows</a> · <a href="https://developer.atlassian.com/platform/forge/build-a-hello-world-rovo-mcp/">Rovo Studio and external MCP</a></footer>
 </main></body></html>
