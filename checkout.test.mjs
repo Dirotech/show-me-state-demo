@@ -131,9 +131,63 @@ if (check) {
     assert.ok(await page.locator('img').evaluate(img => img.naturalWidth > 0));
     const links = await page.locator('a').evaluateAll(nodes => nodes.map(node => node.href));
     for (const link of links.filter(href => href.startsWith('file:'))) await access(new URL(link));
+    const missing = await page.locator('a[href^="#"]').evaluateAll(nodes =>
+      nodes.filter(link => !document.getElementById(link.hash.slice(1))).map(link => link.hash));
+    assert.deepEqual(missing, []);
     for (const width of [1440, 600, 320]) {
       await page.setViewportSize({ width, height: 800 });
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), String(width));
     }
+  });
+
+  test('The guide follows each space type and helps diagnose an unprotected arrow', async t => {
+    const page = await browser.newPage({ viewport, offline: true, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    t.after(async () => { await page.close(); assert.deepEqual(errors, []); });
+    page.setDefaultTimeout(4000);
+    await page.goto(new URL('./START-HERE.html', import.meta.url).href);
+    const go = async (id, step) => {
+      const link = page.locator('#instructions a[href="#' + id + '"]:visible');
+      await link.press('Enter');
+      await page.waitForSelector('#' + id + ' h2:focus');
+      assert.equal(await page.locator('[data-step]:visible').count(), 1);
+      assert.equal(await page.locator('#progress [aria-current=step] b').innerText(), String(step));
+      assert.equal(await page.locator('#rule').isVisible(), step === 2);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    };
+    for (const width of [1440, 320]) {
+      await page.setViewportSize({ width, height: 780 });
+      await go('company', 2);
+      assert.match(await page.locator('#instructions').innerText(), /Space settings → Workflows/);
+      await go('space', 1);
+      await go('team', 2);
+      assert.match(await page.locator('#instructions').innerText(), /Work types → Bug/);
+      await go('test', 3);
+      await go('retry', 3);
+      await go('test', 3);
+      await go('review', 4);
+      assert.match(await page.locator('#review').innerText(), /5 with proof · 0 not applicable · 1 pending/);
+      assert.equal(await page.locator('#review a[download]').getAttribute('href'), 'checkout-proof.zip');
+      await page.goBack();
+      await page.waitForSelector('#test:visible');
+      await go('space', 1);
+    }
+    await go('test', 3);
+    await page.reload();
+    assert.ok(await page.locator('#test').isVisible());
+  });
+
+  test('The full guide keeps working without scripts, including direct links from Jira', async t => {
+    const page = await browser.newPage({ offline: true, javaScriptEnabled: false });
+    t.after(() => page.close());
+    await page.goto(new URL('./START-HERE.html#files', import.meta.url).href);
+    assert.ok(await page.locator('#walkthrough').isHidden());
+    assert.ok(await page.locator('#jira').isVisible());
+    assert.ok(await page.locator('#files').isVisible());
+    assert.ok(await page.locator('a[download]:visible').isVisible());
+    assert.equal(await page.locator('table a[href^="evidence/"]').count(), 6);
+    assert.ok(await page.locator('#agents').isVisible());
+    assert.ok(await page.locator('#cleanup').isVisible());
   });
 }

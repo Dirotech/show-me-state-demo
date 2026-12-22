@@ -2,6 +2,10 @@
 
 Open the [judge guide online](https://dirotech.github.io/show-me-state-demo/START-HERE.html), or download this folder and open [START-HERE.html](START-HERE.html). The [sample checkout](index.html) and [19-second recording](checkout.mp4) run without a server. The Jira app is installed separately through the Devpost installation link.
 
+Choose your Jira space type in the guide and follow the steps to test one transition into Done. The guide follows your answers and never connects to Jira. The full instructions below the walkthrough also work with JavaScript disabled.
+
+For the review, unzip [the six sample screenshots](checkout-proof.zip), attach all six PNGs to the test ticket and link five of them. Leave `action-failed.png` for last. The [file guide](START-HERE.html#files) shows which screenshot belongs to each situation. The broken checkout example is deliberately excluded from the ZIP.
+
 ## Try it manually
 
 1. In **Before fix**, replace the street address with `84 Lake Road, Apt 2`. Place the order. All five fields go blank after a simulated timeout.
@@ -21,6 +25,8 @@ Use Node.js 24.22.1, npm and Google Chrome. From this folder, run `npm ci --igno
 | `npm run check:after` | The very same assertion passes with all five edited values intact. The retry reaches confirmation. |
 | `npm run capture` | Runs the suite and replaces the PNGs in `evidence/`. |
 | `npm run record` | Replaces `checkout.mp4`. Requires FFmpeg with libx264 on PATH. |
+
+After regenerating the screenshots, refresh the download with `zip -X -j checkout-proof.zip evidence/validation-error.png evidence/in-progress.png evidence/action-failed.png evidence/success.png evidence/disabled.png evidence/focus-visible.png` and check its contents before publishing.
 
 Run the two individual checks separately. A failed browser launch is an environment issue and does not demonstrate data loss.
 

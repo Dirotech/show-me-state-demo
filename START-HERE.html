@@ -7,21 +7,21 @@
 <style>
 * {box-sizing:border-box}
 body {margin:0;color:#302330;background:#fbf9f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main {width:min(910px,91%);margin:auto;padding:38px 0 58px}
+main {width:min(960px,91%);margin:auto;padding:26px 0 58px}
 header, .links, .title {display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 header {justify-content:space-between;font-weight:750}
 header span, .number {font-size:12px;font-weight:750;color:#9f1858;letter-spacing:.12em;text-transform:uppercase}
 .logo {display:flex;align-items:center;gap:11px;font-size:19px;letter-spacing:-.035em}
 .logo img {width:36px;height:36px}
 h1,h2,h3,p {margin:0}
-h1 {font-size:clamp(34px,4.1vw,56px);line-height:1.04;letter-spacing:-.05em;margin:38px 0 18px;max-width:760px}
+h1 {font-size:clamp(34px,4.5vw,54px);line-height:1.07;letter-spacing:-.05em;margin:26px 0 12px}
 h2 {font-size:25px;line-height:1.18;letter-spacing:-.035em}
 h3 {margin:20px 0 7px;font-size:17px}
 p+p {margin-top:11px}
 .lead {max-width:720px;font-size:18px;color:#554c55}
 .links {margin-top:22px}
 a {color:#961451;text-underline-offset:3px}
-a:focus-visible {outline:3px solid #2b52da;outline-offset:4px}
+a:focus-visible,summary:focus-visible {outline:3px solid #2b52da;outline-offset:4px}
 .links a {font-size:15px;font-weight:650;display:inline-block}
 .links a:first-child {color:white;background:#991453;border-radius:8px;text-decoration:none;padding:11px 17px}
 section {border-top:1px solid #dfd9dc;padding-top:26px;margin-top:31px}
@@ -38,14 +38,119 @@ code {font-size:.91em;overflow-wrap:anywhere}
 footer {color:#665566;margin-top:30px;font-size:14px}
 @media(max-width:570px) {table,tbody,tr,td {display:block}thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tr {padding:10px 0;border-bottom:1px solid #dfd9dc}td {padding:1px 0;border:none}.title {gap:8px}h2 {font-size:22px}}
 @media print {body {font-size:11pt;background:white}main {width:auto;padding:0}h1 {font-size:29pt}h2,h3,.title {break-after:avoid}tr,li,aside {break-inside:avoid}a {color:inherit}.links a:first-child {color:#991453;padding:0}section {margin-top:15px;padding-top:12px}}
+
+/* The full instructions below are also available offline, in print and without scripts. */
+[hidden] {display:none!important}
+#walkthrough {display:grid;grid-template-columns:235px minmax(0,1fr);background:white;border:1px solid #e2d9dc;border-radius:16px;overflow:hidden;margin:24px 0 14px;scroll-margin:16px}
+#walkthrough small {font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#9f1858}
+#progress {padding:30px 23px;background:#4b092e;color:white}
+#progress small {color:#ffd349}
+#progress ol {padding:0;margin:24px 0 0;display:grid;gap:20px;list-style:none}
+#progress li {margin:0;display:flex;gap:10px;align-items:center;color:#f0cedf;font-weight:600;font-size:15px}
+#progress b {display:grid;place-items:center;border-radius:50%;border:1px solid #bb87a2;width:31px;height:31px}
+#progress [aria-current] {color:white}
+#progress [aria-current] b {color:#4b092e;background:#ffd349;border-color:#ffd349}
+#instructions {padding:clamp(20px,3vw,34px);min-width:0}
+#instructions h2 {font-size:clamp(24px,3vw,31px);margin:6px 0 14px;outline:0}
+#instructions p {color:#554c55}
+.choice {display:block;border:1px solid #cfbbc6;border-radius:10px;padding:12px 16px;text-decoration:none;margin:12px 0}
+.choice:hover {background:#fdf2f7;border-color:#a41058}
+.choice span {display:block;color:#634d5c;font-size:14px;font-weight:450}
+details {margin:14px 0}
+summary {cursor:pointer;font-weight:650;font-size:15px}
+details p,.after-files {margin-top:12px}
+.row,.actions,.walk-footer {display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;font-size:15px}
+.row {margin-top:14px}
+.actions,.walk-footer {justify-content:space-between}
+.actions {border-top:1px solid #e2d9dc;padding-top:16px;margin-top:20px}
+.note {border-left:4px solid #e7a018;background:#fff7dc;padding:13px 16px;margin:18px 0}
+.next {background:#991453;color:white;text-decoration:none;border-radius:8px;padding:11px 16px}
+.walk-footer {color:#624f59;font-size:14px}
+#files,#agents,#cleanup {scroll-margin-top:16px}
+@media(max-width:700px) {
+  #walkthrough {grid-template-columns:1fr}
+  #progress {padding:12px 20px}
+  #progress small,#progress li {display:none}
+  #progress ol {display:block;margin:0}
+  #progress li[aria-current] {display:flex}
+  #progress b {width:26px;height:26px}
+}
+@media print {#walkthrough,.walk-footer,.return-to-review {display:none}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="logo"><img src="show-me-state.svg" alt=""> Show-Me State</div><span>Jira Cloud &nbsp; / &nbsp; Judge guide</span></header>
-<h1>What happens when checkout fails?</h1>
-<p class="lead">Try an order in each version of the sample store. The first attempt times out. One version erases the delivery details. The other lets the customer retry. Then see how Jira asks the team to show that difference.</p>
-<div class="links"><a href="index.html#before">Open sample checkout ↗</a><a href="checkout.mp4">Watch the comparison</a><a href="#jira">Go to Jira setup ↓</a></div>
+<h1>Try your first review</h1>
+<p class="lead">Attach six screenshots to a checkout ticket. Link five of them to the situations they show. See why Jira still blocks Done.</p>
+<div class="row">
+  <a href="#jira">Full instructions ↓</a>
+  <a href="index.html#before" target="_blank" rel="noopener">Try the sample checkout ↗</a>
+  <a href="checkout.mp4">Watch the comparison</a>
+</div>
+<div id="walkthrough" hidden>
+  <div id="progress">
+    <small>Jira setup</small>
+    <ol aria-label="Review steps">
+      <li><b>1</b> Choose a space</li>
+      <li><b>2</b> Add the rule</li>
+      <li><b>3</b> Test the block</li>
+      <li><b>4</b> Review the proof</li>
+    </ol>
+  </div>
+  <div id="instructions">
+<div id="space" data-step="1">
+<small>Step 1 of 4</small><h2 tabindex="-1">Which kind of space are you using?</h2>
+<p>As a site admin, use the installation link in Devpost. Choose Jira on a test site and confirm. Open a space with an editable workflow.</p>
+<a class="choice" href="#team">Team-managed →<span>My team manages its own workflow.</span></a>
+<a class="choice" href="#company">Company-managed →<span>A Jira admin manages our workflows.</span></a>
+<details><summary>Where can I check?</summary><p>In Jira’s sidebar, open the ••• menu next to your space name. Look at the space details at the bottom.</p></details>
+<div class="row"><a href="#test">I already added the rule</a></div>
+</div>
+<div id="team" data-step="2" hidden><small>Step 2 of 4 · Team-managed</small><h2 tabindex="-1">Open the Bug workflow</h2>
+<p>Go to <strong>Space settings → Work types → Bug → Edit workflow</strong>. If you choose another work type, use it for your test ticket too.</p>
+</div>
+<div id="company" data-step="2" hidden><small>Step 2 of 4 · Company-managed</small><h2 tabindex="-1">Find the workflow for Bug</h2>
+<p>As a Jira admin, open <strong>Space settings → Workflows</strong>. Find the workflow used by Bug and choose <strong>Edit</strong>. Use a test workflow. Shared workflows can affect other spaces.</p>
+</div>
+<div id="rule" hidden>
+<ol><li>Select an arrow into <strong>Done</strong>. Remember its starting status. Leave the creation transition alone.</li>
+<li>Under <strong>Validate details</strong>, select <strong>+</strong> and choose <strong>Show-Me State: every situation has proof</strong>.</li>
+<li>Select <strong>Add</strong> even if no configuration is required, then <strong>Update workflow</strong>. Save if prompted.</li></ol>
+<div class="note">Only this arrow is protected. Use it for every attempt.</div>
+<div class="actions"><a href="#space">← Change space type</a><a class="next" href="#test">How to test the rule →</a></div>
+</div>
+<div id="test" data-step="3" hidden>
+<small>Step 3 of 4</small><h2 tabindex="-1">What happened in Jira?</h2>
+<p>Create a new <strong>Checkout form</strong> ticket of the work type you protected (for example, Bug). Before opening the panel, try to move it to Done from the start of your protected arrow.</p>
+<a class="choice" href="#review">Show-Me State blocked it →<span>The message asks what the ticket changes.</span></a>
+<a class="choice" href="#retry">It moved to Done →<span>Find the transition that needs the rule.</span></a>
+<details><summary>A different rule stopped me</summary><p>Resolve the other rule first. A generic error or a different validator does not confirm this check. Try again on the same transition.</p></details>
+<div class="actions"><a href="#space">← Review setup</a></div>
+</div>
+<div id="retry" data-step="3" hidden>
+<small>Step 3 of 4 · Troubleshooting</small><h2 tabindex="-1">Check the path into Done</h2>
+<p>Refresh the ticket to confirm its status. If it really moved, open the workflow for its work type. Find the exact arrow you used and check for Show-Me State under <strong>Validate details</strong>.</p>
+<div class="note">Click <strong>Add</strong> even if the rule needs no configuration. Finish with <strong>Update workflow</strong> and confirm the change.</div>
+<p>Repeat on a new test ticket using the same work type and arrow.</p>
+<div class="actions"><a href="#space">← Review setup</a><a class="next" href="#test">Try again →</a></div>
+</div>
+<div id="review" data-step="4" hidden>
+<small>Step 4 of 4</small><h2 tabindex="-1">Leave one situation open</h2>
+<p>Open <strong>Show-Me State</strong> from the apps icon next to the ticket title. Choose only <strong>Form</strong>, then <strong>Continue with 6 situations</strong>.</p>
+<div class="row"><a href="checkout-proof.zip" download>Download all six screenshots ↓</a><a href="#files" target="_blank" rel="noopener">File guide ↗</a></div>
+<p class="after-files">Unzip the files and attach all six PNGs to the ticket. Use <strong>Add proof → Screenshot attached to this ticket</strong> to match five files. Save each one. Leave <strong>When the action fails</strong> empty and try Done again.</p>
+<div class="note"><strong>Expected in Jira</strong><br>5 with proof · 0 not applicable · 1 pending<br>The message should name “When the action fails”.</div>
+<details><summary>Try Rovo or MCP while the ticket is blocked</summary><p>Ask what is missing using your own ticket key. Look for a request to show why the order failed and that the customer’s entries survived. <a href="#agents" target="_blank" rel="noopener">Agent setup ↗</a></p></details>
+<p>Compare <a href="evidence/in-progress.png" target="_blank" rel="noopener">the original entries</a> with <a href="evidence/action-failed.png" target="_blank" rel="noopener">the timeout</a>. Link <strong>action-failed.png</strong> to the last row. Try the same transition again. Show-Me State should now allow it.</p>
+<div class="actions"><a href="#test">← Back</a><a class="next" href="#cleanup">Clean up the test →</a></div>
+</div>
+  </div>
+</div>
+<div class="walk-footer" hidden>
+  <p>This guide follows your answers. It can’t read or change Jira.</p>
+  <a href="#space">Start over</a>
+</div>
 <section id="jira">
 <div class="title"><span class="number">01</span><h2>Install in a test space</h2></div>
 <p>The checkout is an offline example. The Show-Me State app runs inside Jira. The panel and workflow work without the sample store, Rovo, MCP or a local development setup.</p>
@@ -65,6 +170,12 @@ footer {color:#665566;margin-top:30px;font-size:14px}
 <li>Try Done again. The expected block names <strong>When the action fails</strong>. Merely attaching a file to Jira does not associate it with the situation. Try the agent tests below while this gap is open.</li>
 </ol>
 <aside><strong>Check the ticket key and the line “This ticket changes a form.”</strong> After five saves, only one row should say <strong>Add proof</strong>. Scroll down to the <strong>5 of 6</strong> section to see the other five. Each ticket has its own review. A different interface type can show a different set of situations even when the total stays the same.</aside>
+<h3 id="files">Sample screenshots</h3>
+<div class="links">
+  <a href="checkout-proof.zip" download>Download all six PNGs (.zip) ↓</a>
+  <a href="#review" class="return-to-review" hidden>Go to the review ↑</a>
+</div>
+<p class="after-files">Unzip the file before attaching the six screenshots to Jira. You can also open each image below.</p>
 <table>
 <thead><tr><th>Situation</th><th>What to check</th><th>Sample in the evidence folder</th></tr></thead>
 <tbody>
@@ -79,7 +190,7 @@ footer {color:#665566;margin-top:30px;font-size:14px}
 <p>The <a href="evidence/before-lost-fields.png">before-fix screenshot</a> shows the defect. Keep it separate from the six review files. A reviewer judges what a screenshot demonstrates. The app checks the record and whether an attached file still exists.</p>
 </section>
 <section>
-<div class="title"><span class="number">03</span><h2>Ask about the missing evidence</h2></div>
+<div class="title"><span class="number">03</span><h2 id="agents">Ask about the missing evidence</h2></div>
 <p>These optional tests use the same read-only action. Replace <code>WEB-86</code> with your actual key. You need access to that work item.</p>
 <h3>Bundled Rovo agent</h3>
 <p>On a Rovo-enabled site, open <strong>Chat → Agents</strong> in Jira. Search for <strong>Show-Me State</strong> and select its name to start a new chat. Check the agent name above the conversation. Ask “What's missing on WEB-86?” Expect the failed submission, the reason for failure and preservation of the typed data. The agent cannot attach evidence or move the ticket.</p>
@@ -98,7 +209,7 @@ footer {color:#665566;margin-top:30px;font-size:14px}
 <li>For a different case, create <strong>Orders list</strong> with the same Jira work type. Confirm <strong>List or table</strong>. Compare an empty list with a filtered search that returns no matches. A list without search can use <strong>It doesn't apply here</strong> with a specific explanation.</li>
 <li>To test missing files, remove a disposable evidence attachment <em>before</em> attempting Done and reload. The panel requests that situation again. Reattach and associate the replacement to restore the review.</li>
 </ol>
-<h3>Cleanup and troubleshooting</h3>
+<h3 id="cleanup">Cleanup and troubleshooting</h3>
 <p>If Done succeeds immediately, confirm the correct work type, arrow and published workflow. If the check cannot read Jira or storage, it blocks that transition. To remove it, edit the same arrow, remove the Show-Me State rule under Validate details, update the workflow and confirm. Disable any temporary external tool access and remove test agents when finished.</p>
 </section>
 <section id="questions">
@@ -125,4 +236,33 @@ footer {color:#665566;margin-top:30px;font-size:14px}
 <p>This version has no charge. Questions to Rovo use your own organization's Rovo allowance.</p>
 </section>
 <footer>Reference guides from Atlassian · <a href="https://support.atlassian.com/jira-software-cloud/docs/transition-work-items-through-a-workflow/">Workflows</a> · <a href="https://developer.atlassian.com/platform/forge/build-a-hello-world-rovo-mcp/">Rovo Studio and external MCP</a></footer>
-</main></body></html>
+</main><script>
+// Keep the original reference anchors (#jira, #files and others) independent of
+// the steps. The fragment also lets people resume a step or use browser Back.
+const walkthrough = document.getElementById('walkthrough');
+const screens = [...walkthrough.querySelectorAll('[data-step]')];
+const indicators = walkthrough.querySelectorAll('#progress li');
+function showStep() {
+  const screen = screens.find(item => '#' + item.id === location.hash);
+  if (!screen && location.hash) return;
+  const current = screen || screens[0];
+  for (const item of screens) item.hidden = item !== current;
+  const step = Number(current.dataset.step);
+  document.getElementById('rule').hidden = step !== 2;
+  indicators.forEach((item, index) => {
+    if (index + 1 === step) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+  if (screen) {
+    current.querySelector('h2').focus({preventScroll:true});
+    walkthrough.scrollIntoView({block:'start'});
+  }
+}
+walkthrough.hidden = false;
+document.querySelector('.walk-footer').hidden = false;
+document.querySelector('.return-to-review').hidden = false;
+indicators[0].setAttribute('aria-current', 'step');
+window.addEventListener('hashchange', showStep);
+showStep();
+</script>
+</body></html>
